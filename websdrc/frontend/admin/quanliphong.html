@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Haven Hotel - Room Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <style>
+    .sidebar {
+      transition: all 0.3s ease;
+    }
+    
+    .sidebar.collapsed {
+      width: 70px;
+    }
+    
+    .sidebar.collapsed .sidebar-text {
+      display: none;
+    }
+    
+    .main-content.expanded {
+      margin-left: 70px;
+    }
+    
+    .room-card {
+      transition: all 0.3s ease;
+    }
+    
+    .room-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .status-available {
+      background-color: #10b981;
+      color: white;
+    }
+    
+    .status-booked {
+      background-color: #ef4444;
+      color: white;
+    }
+    
+    .status-maintenance {
+      background-color: #f59e0b;
+      color: white;
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+    }
+    
+    /* Animation for buttons */
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    
+    .pulse:hover {
+      animation: pulse 1s infinite;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Sidebar -->
+  <div id="sidebar" class="sidebar fixed top-0 left-0 h-full bg-blue-900 text-white w-64 z-50">
+    <div class="p-6">
+      <div class="flex items-center mb-8">
+        <i class="fas fa-hotel text-2xl mr-3"></i>
+        <span class="sidebar-text text-xl font-bold">Luxury Haven</span>
+      </div>
+      
+      <nav class="space-y-4">
+        <a href="#" class="flex items-center p-3 rounded-lg bg-blue-800 text-white">
+          <i class="fas fa-tachometer-alt mr-3"></i>
+          <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-blue-800 text-blue-100 hover:text-white transition-colors">
+          <i class="fas fa-bed mr-3"></i>
+          <span class="sidebar-text">Room Management</span>
+        </a>
+        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-blue-800 text-blue-100 hover:text-white transition-colors">
+          <i class="fas fa-calendar-alt mr-3"></i>
+          <span class="sidebar-text">Bookings</span>
+        </a>
+        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-blue-800 text-blue-100 hover:text-white transition-colors">
+          <i class="fas fa-users mr-3"></i>
+          <span class="sidebar-text">Guests</span>
+        </a>
+        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-blue-800 text-blue-100 hover:text-white transition-colors">
+          <i class="fas fa-chart-bar mr-3"></i>
+          <span class="sidebar-text">Reports</span>
+        </a>
+        <a href="#" class="flex items-center p-3 rounded-lg hover:bg-blue-800 text-blue-100 hover:text-white transition-colors">
+          <i class="fas fa-cog mr-3"></i>
+          <span class="sidebar-text">Settings</span>
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content" class="main-content ml-64 min-h-screen">
+    <!-- Top Navigation -->
+    <nav class="bg-white shadow-sm border-b px-6 py-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center">
+          <button id="sidebar-toggle" class="mr-4 text-gray-600 hover:text-blue-600">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h1 class="text-2xl font-bold text-gray-900">Room Management</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <i class="fas fa-bell text-gray-600 text-xl cursor-pointer hover:text-blue-600"></i>
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Admin" class="w-8 h-8 rounded-full">
+            <span class="text-gray-700 font-medium">Admin User</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dashboard Stats -->
+    <div class="p-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-blue-500">
+          <div class="flex items-center">
+            <div class="p-3 bg-blue-100 rounded-full">
+              <i class="fas fa-bed text-blue-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Total Rooms</p>
+              <p class="text-2xl font-bold text-gray-900">24</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-green-500">
+          <div class="flex items-center">
+            <div class="p-3 bg-green-100 rounded-full">
+              <i class="fas fa-check-circle text-green-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Available</p>
+              <p class="text-2xl font-bold text-gray-900">18</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-red-500">
+          <div class="flex items-center">
+            <div class="p-3 bg-red-100 rounded-full">
+              <i class="fas fa-times-circle text-red-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Occupied</p>
+              <p class="text-2xl font-bold text-gray-900">4</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow-sm p-6 border-l-4 border-yellow-500">
+          <div class="flex items-center">
+            <div class="p-3 bg-yellow-100 rounded-full">
+              <i class="fas fa-tools text-yellow-600 text-xl"></i>
+            </div>
+            <div class="ml-4">
+              <p class="text-sm font-medium text-gray-600">Maintenance</p>
+              <p class="text-2xl font-bold text-gray-900">2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Room Form -->
+      <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+        <div class="flex items-center mb-6">
+          <i class="fas fa-plus-circle text-blue-600 text-xl mr-3"></i>
+          <h2 class="text-xl font-bold text-gray-900">Add New Room</h2>
+        </div>
+        
+        <form id="room-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="form-group">
+            <label for="room-name" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-bed mr-2 text-blue-600"></i>Room Name
+            </label>
+            <input 
+              type="text" 
+              id="room-name" 
+              name="room_number" 
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="e.g., Deluxe Sea View 101"
+              required 
+            />
+      </div>
+
+      <div class="form-group">
+            <label for="room-type" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-tag mr-2 text-blue-600"></i>Room Type
+            </label>
+            <select 
+              id="room-type" 
+              name="room_type" 
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              required
+            >
+              <option value="">-- Select Type --</option>
+              <option value="standard">Standard</option>
+              <option value="deluxe">Deluxe</option>
+          <option value="suite">Suite</option>
+              <option value="presidential">Presidential</option>
+              <option value="family">Family</option>
+              <option value="honeymoon">Honeymoon</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+            <label for="room-price" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-dollar-sign mr-2 text-blue-600"></i>Price per Night
+            </label>
+            <input 
+              type="number" 
+              id="room-price" 
+              name="price" 
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="199"
+              required 
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="room-capacity" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-users mr-2 text-blue-600"></i>Capacity
+            </label>
+            <select 
+              id="room-capacity" 
+              name="capacity" 
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              required
+            >
+              <option value="">-- Select Capacity --</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5">5+ Guests</option>
+            </select>
+      </div>
+
+      <div class="form-group">
+            <label for="room-status" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-circle mr-2 text-blue-600"></i>Status
+            </label>
+            <select 
+              id="room-status" 
+              name="status" 
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              required
+            >
+              <option value="available">Available</option>
+              <option value="booked">Booked</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+      </div>
+
+      <div class="form-group">
+            <label for="room-image" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-image mr-2 text-blue-600"></i>Room Image
+            </label>
+            <input 
+              type="file" 
+              id="room-image" 
+              name="room-image" 
+              accept="image/*"
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            />
+          </div>
+
+          <div class="form-group md:col-span-2 lg:col-span-3">
+            <label for="room-description" class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-align-left mr-2 text-blue-600"></i>Description
+            </label>
+            <textarea 
+              id="room-description" 
+              name="description" 
+              rows="4"
+              class="form-input w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              placeholder="Describe the room features, amenities, and special characteristics..."
+            ></textarea>
+          </div>
+
+          <div class="form-group md:col-span-2 lg:col-span-3">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-list mr-2 text-blue-600"></i>Amenities
+            </label>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="wifi" class="mr-2">
+                <span class="text-sm">WiFi</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="ac" class="mr-2">
+                <span class="text-sm">Air Conditioning</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="tv" class="mr-2">
+                <span class="text-sm">TV</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="bathroom" class="mr-2">
+                <span class="text-sm">Private Bath</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="balcony" class="mr-2">
+                <span class="text-sm">Balcony</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="minibar" class="mr-2">
+                <span class="text-sm">Mini Bar</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="jacuzzi" class="mr-2">
+                <span class="text-sm">Jacuzzi</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" name="amenities" value="safe" class="mr-2">
+                <span class="text-sm">Safe</span>
+              </label>
+            </div>
+      </div>
+
+          <div class="form-group md:col-span-2 lg:col-span-3 flex space-x-4">
+            <button 
+              type="submit" 
+              class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg pulse flex items-center"
+            >
+              <i class="fas fa-plus mr-2"></i>
+              Add Room
+            </button>
+            <button 
+              type="reset" 
+              class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg flex items-center"
+            >
+              <i class="fas fa-undo mr-2"></i>
+              Reset Form
+            </button>
+      </div>
+    </form>
+      </div>
+
+      <!-- Room List -->
+      <div class="bg-white rounded-lg shadow-sm p-6">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center">
+            <i class="fas fa-list text-blue-600 text-xl mr-3"></i>
+            <h2 class="text-xl font-bold text-gray-900">Room List</h2>
+          </div>
+          <div class="flex space-x-2">
+            <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+              <i class="fas fa-download mr-2"></i>Export
+            </button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+              <i class="fas fa-filter mr-2"></i>Filter
+            </button>
+          </div>
+        </div>
+        
+        <div id="room-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Room cards will be loaded dynamically -->
+          <div class="room-card bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1566669437685-d1c82f5d0e3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                alt="Deluxe Room" 
+                class="w-full h-48 object-cover"
+              />
+              <div class="absolute top-3 right-3 status-badge status-available">Available</div>
+              <div class="absolute bottom-3 left-3 bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-bold">
+                $199/night
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Deluxe Sea View 101</h3>
+              <p class="text-sm text-gray-600 mb-3">Spacious room with ocean views and premium amenities</p>
+              <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                <span><i class="fas fa-tag mr-1"></i>Deluxe</span>
+                <span><i class="fas fa-users mr-1"></i>2 Guests</span>
+              </div>
+              <div class="flex space-x-2">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm font-medium">
+                  <i class="fas fa-edit mr-1"></i>Edit
+                </button>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-medium">
+                  <i class="fas fa-trash mr-1"></i>Delete
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                alt="Executive Suite" 
+                class="w-full h-48 object-cover"
+              />
+              <div class="absolute top-3 right-3 status-badge status-booked">Booked</div>
+              <div class="absolute bottom-3 left-3 bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-bold">
+                $299/night
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Executive Suite 201</h3>
+              <p class="text-sm text-gray-600 mb-3">Luxurious suite with separate living area</p>
+              <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                <span><i class="fas fa-tag mr-1"></i>Suite</span>
+                <span><i class="fas fa-users mr-1"></i>4 Guests</span>
+              </div>
+              <div class="flex space-x-2">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm font-medium">
+                  <i class="fas fa-edit mr-1"></i>Edit
+                </button>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-medium">
+                  <i class="fas fa-trash mr-1"></i>Delete
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-card bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm">
+            <div class="relative">
+              <img 
+                src="https://images.unsplash.com/photo-1582719471387-6894695c6de4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" 
+                alt="Presidential Suite" 
+                class="w-full h-48 object-cover"
+              />
+              <div class="absolute top-3 right-3 status-badge status-maintenance">Maintenance</div>
+              <div class="absolute bottom-3 left-3 bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-bold">
+                $499/night
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-lg font-bold text-gray-900 mb-2">Presidential Suite 301</h3>
+              <p class="text-sm text-gray-600 mb-3">Ultimate luxury with butler service</p>
+              <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                <span><i class="fas fa-tag mr-1"></i>Presidential</span>
+                <span><i class="fas fa-users mr-1"></i>6 Guests</span>
+              </div>
+              <div class="flex space-x-2">
+                <button class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm font-medium">
+                  <i class="fas fa-edit mr-1"></i>Edit
+                </button>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm font-medium">
+                  <i class="fas fa-trash mr-1"></i>Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar toggle functionality
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('main-content');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+
+    sidebarToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      mainContent.classList.toggle('expanded');
+    });
+
+    // Form submission is handled by rooms.js
+  </script>
+  <script src="../../assets/js/rooms.js"></script>
+</body>
+</html>

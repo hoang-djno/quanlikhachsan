@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Haven Hotel - Login & Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+        background-image: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        position: relative;
+      }
+
+      body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(255, 255, 255, 0.85);
+        z-index: -1;
+      }
+
+      .form-container {
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .form-toggle {
+        transition: all 0.3s ease;
+      }
+
+      .form-toggle.active {
+        background-color: #3b82f6;
+        color: white;
+      }
+
+      .input-group {
+        position: relative;
+      }
+
+      .input-group input {
+        padding-left: 40px;
+      }
+
+      .input-group i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #64748b;
+      }
+
+      .btn-submit {
+        transition: all 0.3s ease;
+      }
+
+      .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      .social-btn {
+        transition: all 0.3s ease;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Animation for buttons */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .pulse:hover {
+        animation: pulse 1s infinite;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <a href="index.html" class="flex items-center">
+              <i class="fas fa-hotel text-blue-600 text-2xl mr-2"></i>
+              <span class="text-xl font-bold text-blue-600">Luxury Haven</span>
+            </a>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-4">
+              <a
+                href="index.html"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Home</a
+              >
+              <a
+                href="room-list.html"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Rooms</a
+              >
+              <a
+                href="#services"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Services</a
+              >
+              <a
+                href="#testimonials"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Reviews</a
+              >
+              <div id="nav-user-area"></div>
+            </div>
+          </div>
+          <div class="md:hidden">
+            <button
+              class="mobile-menu-button p-2 rounded-md text-gray-700 hover:text-blue-600 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div class="mobile-menu hidden md:hidden bg-white shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a
+            href="index.html"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Home</a
+          >
+          <a
+            href="room-list.html"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Rooms</a
+          >
+          <a
+            href="#services"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Services</a
+          >
+          <a
+            href="#testimonials"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Reviews</a
+          >
+          <div id="nav-user-area" class="px-3 py-2"></div>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+    >
+      <div class="w-full max-w-md space-y-8">
+        <div class="text-center">
+          <i class="fas fa-hotel text-blue-600 text-6xl mb-4"></i>
+          <h2 class="mt-6 text-3xl font-bold text-gray-900">
+            Welcome to Luxury Haven
+          </h2>
+          <p class="mt-2 text-sm text-gray-600">
+            Sign in to access your account and manage your bookings
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl form-container overflow-hidden">
+          <!-- Toggle buttons -->
+          <div class="flex">
+            <button
+              id="login-toggle"
+              class="form-toggle w-1/2 py-4 px-4 text-center font-medium text-gray-700 active"
+            >
+              Sign In
+            </button>
+            <button
+              id="register-toggle"
+              class="form-toggle w-1/2 py-4 px-4 text-center font-medium text-gray-700"
+            >
+              Register
+            </button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="px-8 pt-6 pb-8 mb-4">
+            <div class="mb-4 input-group">
+              <i class="fas fa-envelope"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="email"
+                placeholder="Email"
+                required
+              />
+            </div>
+            <div class="mb-6 input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="flex items-center">
+                <input
+                  id="remember-me"
+                  type="checkbox"
+                  class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                />
+                <label
+                  for="remember-me"
+                  class="ml-2 block text-sm text-gray-700"
+                >
+                  Remember me
+                </label>
+              </div>
+              <a href="#" class="text-sm text-blue-600 hover:text-blue-500">
+                Forgot password?
+              </a>
+            </div>
+            <button
+              type="submit"
+              class="w-full btn-submit py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Sign In
+            </button>
+
+            <div class="mt-6 relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-white text-gray-500">
+                  Or continue with
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a
+                href="#"
+                class="social-btn w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <i class="fab fa-facebook-f text-blue-600 mr-2"></i> Facebook
+              </a>
+            </div>
+          </form>
+
+          <!-- Register Form (hidden by default) -->
+          <form id="register-form" class="px-8 pt-6 pb-8 mb-4 hidden">
+            <div class="mb-4 input-group">
+              <i class="fas fa-user"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="text"
+                placeholder="Full Name"
+                required
+              />
+            </div>
+            <div class="mb-4 input-group">
+              <i class="fas fa-envelope"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="email"
+                placeholder="Email"
+                required
+              />
+            </div>
+            <div class="mb-4 input-group">
+              <i class="fas fa-phone"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="tel"
+                placeholder="Phone Number"
+                required
+              />
+            </div>
+            <div class="mb-4 input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="password"
+                placeholder="Password"
+                required
+              />
+            </div>
+            <div class="mb-6 input-group">
+              <i class="fas fa-lock"></i>
+              <input
+                class="w-full px-3 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                type="password"
+                placeholder="Confirm Password"
+                required
+              />
+            </div>
+            <div class="mb-6">
+              <div class="flex items-center">
+                <input
+                  id="terms"
+                  type="checkbox"
+                  class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                  required
+                />
+                <label for="terms" class="ml-2 block text-sm text-gray-700">
+                  I agree to the
+                  <a href="#" class="text-blue-600 hover:text-blue-500"
+                    >Terms of Service</a
+                  >
+                  and
+                  <a href="#" class="text-blue-600 hover:text-blue-500"
+                    >Privacy Policy</a
+                  >
+                </label>
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="w-full btn-submit py-3 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              Create Account
+            </button>
+
+            <div class="mt-6 relative">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-gray-300"></div>
+              </div>
+              <div class="relative flex justify-center text-sm">
+                <span class="px-2 bg-white text-gray-500">
+                  Or continue with
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <a
+                href="#"
+                class="social-btn w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50"
+              >
+                <i class="fab fa-facebook-f text-blue-600 mr-2"></i> Facebook
+              </a>
+            </div>
+          </form>
+        </div>
+
+        <div class="text-center text-sm text-gray-600">
+          <p>
+            By signing in or creating an account, you agree to our
+            <a href="#" class="text-blue-600 hover:text-blue-500"
+              >Privacy Policy</a
+            >
+          </p>
+        </div>
+
+        <!-- Hotel Features Banner -->
+        <div class="mt-12 bg-white rounded-xl shadow-md overflow-hidden">
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-gray-900 mb-4">
+              Why Choose Luxury Haven?
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div
+                class="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Luxury Rooms"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h4 class="font-semibold text-lg">Luxury Accommodations</h4>
+                  <p class="text-gray-600 mt-2">Experience world-class comfort</p>
+                </div>
+              </div>
+              <div
+                class="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Premium Service"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h4 class="font-semibold text-lg">Premium Service</h4>
+                  <p class="text-gray-600 mt-2">24/7 dedicated concierge</p>
+                </div>
+              </div>
+              <div
+                class="border rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Exclusive Amenities"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-4">
+                  <h4 class="font-semibold text-lg">
+                    Exclusive Amenities
+                  </h4>
+                  <p class="text-gray-600 mt-2">Spa, pool, and fine dining</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.querySelector(".mobile-menu-button");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const loginToggle = document.getElementById("login-toggle");
+        const registerToggle = document.getElementById("register-toggle");
+        const loginForm = document.getElementById("login-form");
+        const registerForm = document.getElementById("register-form");
+
+        // Switch to register form
+        registerToggle.addEventListener("click", function () {
+          loginToggle.classList.remove("active");
+          registerToggle.classList.add("active");
+          loginForm.classList.add("hidden");
+          registerForm.classList.remove("hidden");
+        });
+
+        // Switch to login form
+        loginToggle.addEventListener("click", function () {
+          registerToggle.classList.remove("active");
+          loginToggle.classList.add("active");
+          registerForm.classList.add("hidden");
+          loginForm.classList.remove("hidden");
+        });
+
+        // Submit login to backend API
+        loginForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const email = loginForm.querySelector('input[type="email"]').value;
+          const password = loginForm.querySelector(
+            'input[type="password"]'
+          ).value;
+
+          if (!email || !password) {
+            alert("Please fill in all fields!");
+            return;
+          }
+
+          try {
+            const res = await fetch('../backend/api/auth/login.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username: email, password })
+            });
+            const data = await res.json();
+
+            if (res.ok) {
+              localStorage.setItem('user', JSON.stringify(data.user));
+              localStorage.setItem('token', data.token || '');
+              alert('Login successful!');
+              // Redirect based on role
+              if ((data.user.role || '').toLowerCase() === 'admin') {
+                window.location.href = 'admin/admin.html';
+              } else {
+                window.location.href = 'index.html';
+              }
+            } else {
+              alert(data.message || 'Login failed');
+            }
+          } catch (err) {
+            alert('Network error. Please try again.');
+            console.error(err);
+          }
+        });
+
+        // Submit register to backend API
+        registerForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const name = registerForm.querySelector('input[type="text"]').value;
+          const email = registerForm.querySelector('input[type="email"]').value;
+          const phone = registerForm.querySelector('input[type="tel"]').value;
+          const password = registerForm.querySelector(
+            'input[type="password"]'
+          ).value;
+          const confirmPassword = registerForm.querySelectorAll(
+            'input[type="password"]'
+          )[1].value;
+          const terms = registerForm.querySelector(
+            'input[type="checkbox"]'
+          ).checked;
+
+          if (!(name && email && phone && password && confirmPassword && terms)) {
+            alert("Please fill in all fields and agree to the terms!");
+            return;
+          }
+          if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+                return;
+              }
+              
+          try {
+            const res = await fetch('../backend/api/auth/register.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                username: email.split('@')[0],
+                email,
+                password,
+                full_name: name,
+                phone,
+                role: 'customer'
+              })
+            });
+            const data = await res.json();
+            if (res.ok) {
+              alert('Registration successful! Please login.');
+              loginToggle.click();
+            } else {
+              alert(data.message || 'Registration failed');
+            }
+          } catch (err) {
+            alert('Network error. Please try again.');
+            console.error(err);
+          }
+        });
+      });
+    </script>
+    <script src="../assets/js/nav.js"></script>
+  </body>
+</html>

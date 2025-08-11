@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Settings - Luxury Haven Hotel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="setting.css" />
+  </head>
+  <body class="bg-gray-50">
+    <div class="min-h-screen">
+      <!-- Header -->
+      <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center py-6">
+            <div class="flex items-center">
+              <div class="flex-shrink-0">
+                <i class="fas fa-hotel text-2xl text-blue-600"></i>
+              </div>
+              <div class="ml-3">
+                <h1 class="text-xl font-bold text-gray-900">
+                  Luxury Haven Hotel
+                </h1>
+                <p class="text-sm text-gray-500">System Settings</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4">
+              <a
+                href="admin.html"
+                class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
+              </a>
+              <button
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                <i class="fas fa-save mr-2"></i>Save Changes
+              </button>
+              <button
+                class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium"
+              >
+                <i class="fas fa-times mr-2"></i>Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-sm border">
+          <!-- Settings Navigation -->
+          <div class="border-b border-gray-200">
+            <nav class="flex space-x-8 px-6" aria-label="Settings tabs">
+              <button
+                class="settings-tab active py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium text-sm"
+              >
+                <i class="fas fa-building mr-2"></i>Hotel Information
+              </button>
+              <button
+                class="settings-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm"
+              >
+                <i class="fas fa-cog mr-2"></i>System Settings
+              </button>
+              <button
+                class="settings-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm"
+              >
+                <i class="fas fa-user mr-2"></i>Account
+              </button>
+              <button
+                class="settings-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm"
+              >
+                <i class="fas fa-bell mr-2"></i>Notifications
+              </button>
+            </nav>
+          </div>
+
+          <!-- Settings Content -->
+          <div class="p-6">
+            <!-- Hotel Information Section -->
+            <div class="settings-section active">
+              <div class="mb-6">
+                <h2 class="text-lg font-bold text-gray-900 mb-2">
+                  Hotel Information
+                </h2>
+                <p class="text-gray-600">
+                  Update your hotel's basic information and contact details
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-hotel mr-2 text-blue-600"></i>Hotel Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Luxury Haven Hotel"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-map-marker-alt mr-2 text-blue-600"></i
+                    >Address
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="123 Luxury Street, City"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-phone mr-2 text-blue-600"></i>Phone Number
+                  </label>
+                  <input
+                    type="tel"
+                    placeholder="+1 (555) 123-4567"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-envelope mr-2 text-blue-600"></i>Email
+                    Address
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="info@luxuryhaven.com"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group md:col-span-2">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-info-circle mr-2 text-blue-600"></i
+                    >Description
+                  </label>
+                  <textarea
+                    placeholder="Brief description of your hotel..."
+                    rows="3"
+                    class="form-input"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- System Settings Section -->
+            <div class="settings-section hidden">
+              <div class="mb-6">
+                <h2 class="text-lg font-bold text-gray-900 mb-2">
+                  System Settings
+                </h2>
+                <p class="text-gray-600">
+                  Configure system preferences and display options
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-globe mr-2 text-blue-600"></i>Language
+                  </label>
+                  <select class="form-input">
+                    <option>English</option>
+                    <option>Vietnamese</option>
+                    <option>French</option>
+                    <option>Spanish</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-palette mr-2 text-blue-600"></i>Theme
+                  </label>
+                  <select class="form-input">
+                    <option>Light</option>
+                    <option>Dark</option>
+                    <option>Auto</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-clock mr-2 text-blue-600"></i>Time Zone
+                  </label>
+                  <select class="form-input">
+                    <option>UTC-5 (Eastern Time)</option>
+                    <option>UTC-8 (Pacific Time)</option>
+                    <option>UTC+0 (GMT)</option>
+                    <option>UTC+7 (Vietnam)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-calendar mr-2 text-blue-600"></i>Date
+                    Format
+                  </label>
+                  <select class="form-input">
+                    <option>MM/DD/YYYY</option>
+                    <option>DD/MM/YYYY</option>
+                    <option>YYYY-MM-DD</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Account Section -->
+            <div class="settings-section hidden">
+              <div class="mb-6">
+                <h2 class="text-lg font-bold text-gray-900 mb-2">
+                  Account Settings
+                </h2>
+                <p class="text-gray-600">
+                  Manage your account information and security
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-user mr-2 text-blue-600"></i>Full Name
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="John Doe"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-envelope mr-2 text-blue-600"></i>Email
+                    Address
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="admin@luxuryhaven.com"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-lock mr-2 text-blue-600"></i>Current
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="Enter current password"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-key mr-2 text-blue-600"></i>New Password
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="Enter new password"
+                    class="form-input"
+                  />
+                </div>
+
+                <div class="form-group md:col-span-2">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">
+                    <i class="fas fa-key mr-2 text-blue-600"></i>Confirm New
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    placeholder="Confirm new password"
+                    class="form-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Notifications Section -->
+            <div class="settings-section hidden">
+              <div class="mb-6">
+                <h2 class="text-lg font-bold text-gray-900 mb-2">
+                  Notification Preferences
+                </h2>
+                <p class="text-gray-600">
+                  Configure how you receive notifications
+                </p>
+              </div>
+
+              <div class="space-y-4">
+                <div class="notification-item">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                      <i class="fas fa-calendar-check text-blue-600 mr-3"></i>
+                      <div>
+                        <h3 class="font-medium text-gray-900">New Bookings</h3>
+                        <p class="text-sm text-gray-600">
+                          Get notified when new bookings are made
+                        </p>
+                      </div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" checked />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="notification-item">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                      <i
+                        class="fas fa-exclamation-triangle text-yellow-600 mr-3"
+                      ></i>
+                      <div>
+                        <h3 class="font-medium text-gray-900">System Alerts</h3>
+                        <p class="text-sm text-gray-600">
+                          Receive important system notifications
+                        </p>
+                      </div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" checked />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="notification-item">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                      <i class="fas fa-chart-line text-green-600 mr-3"></i>
+                      <div>
+                        <h3 class="font-medium text-gray-900">Daily Reports</h3>
+                        <p class="text-sm text-gray-600">
+                          Receive daily performance reports
+                        </p>
+                      </div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="notification-item">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                      <i class="fas fa-user-clock text-purple-600 mr-3"></i>
+                      <div>
+                        <h3 class="font-medium text-gray-900">
+                          Guest Check-ins
+                        </h3>
+                        <p class="text-sm text-gray-600">
+                          Notifications for guest arrivals
+                        </p>
+                      </div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" checked />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Settings tab functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".settings-tab");
+        const sections = document.querySelectorAll(".settings-section");
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => {
+            // Remove active class from all tabs and sections
+            tabs.forEach((t) => {
+              t.classList.remove("active");
+              t.classList.remove("border-blue-500", "text-blue-600");
+              t.classList.add("border-transparent", "text-gray-500");
+            });
+            sections.forEach((s) => s.classList.add("hidden"));
+
+            // Add active class to clicked tab and corresponding section
+            tab.classList.add("active", "border-blue-500", "text-blue-600");
+            tab.classList.remove("border-transparent", "text-gray-500");
+            sections[index].classList.remove("hidden");
+          });
+        });
+
+        // Form input focus effects
+        const inputs = document.querySelectorAll(".form-input");
+        inputs.forEach((input) => {
+          input.addEventListener("focus", () => {
+            input.parentElement.classList.add("focused");
+          });
+          input.addEventListener("blur", () => {
+            input.parentElement.classList.remove("focused");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

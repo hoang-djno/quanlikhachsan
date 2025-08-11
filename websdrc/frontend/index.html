@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Haven Hotel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .hero-image {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.5)
+          ),
+          url("https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80");
+        height: 60vh;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: relative;
+      }
+
+      .room-card {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .room-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .testimonial-card {
+        transition: all 0.3s ease;
+      }
+
+      .testimonial-card:hover {
+        transform: scale(1.03);
+      }
+
+      .datepicker {
+        z-index: 1000;
+      }
+
+      /* Animation for buttons */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .pulse:hover {
+        animation: pulse 1s infinite;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <a href="index.html" class="flex items-center">
+              <i class="fas fa-hotel text-blue-600 text-2xl mr-2"></i>
+              <span class="text-xl font-bold text-blue-600">Luxury Haven</span>
+            </a>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-4">
+              <a
+                href="index.html"
+                class="text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Home</a
+              >
+              <a
+                href="room-list.html"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Rooms</a
+              >
+              <a
+                href="#services"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Services</a
+              >
+              <a
+                href="#testimonials"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Reviews</a
+              >
+              <div id="nav-user-area"></div>
+            </div>
+          </div>
+          <div class="md:hidden">
+            <button
+              class="mobile-menu-button p-2 rounded-md text-gray-700 hover:text-blue-600 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div class="mobile-menu hidden md:hidden bg-white shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a
+            href="index.html"
+            class="text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
+            >Home</a
+          >
+          <a
+            href="room-list.html"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Rooms</a
+          >
+          <a
+            href="#services"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Services</a
+          >
+          <a
+            href="#testimonials"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Reviews</a
+          >
+          <div id="nav-user-area" class="px-3 py-2"></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-image">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center px-4">
+          <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+            Experience Luxury Redefined
+          </h1>
+          <p class="text-xl text-white mb-8">
+            Your perfect getaway starts at Luxury Haven Hotel
+          </p>
+          <a id="hero-book-now" href="room-list.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full text-lg pulse">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Welcome to Luxury Haven
+        </h2>
+        <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          Nestled in the heart of the city, Luxury Haven offers an unparalleled
+          experience of comfort and elegance. Our hotel combines modern luxury
+          with timeless charm to create memorable stays for all our guests.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="text-blue-600 text-4xl mb-4">
+            <i class="fas fa-concierge-bell"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Premium Service</h3>
+          <p class="text-gray-600">
+            Our dedicated staff is available 24/7 to ensure your stay is perfect
+            in every way.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="text-blue-600 text-4xl mb-4">
+            <i class="fas fa-utensils"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Gourmet Dining</h3>
+          <p class="text-gray-600">
+            Experience culinary excellence at our award-winning restaurants and
+            bars.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="text-blue-600 text-4xl mb-4">
+            <i class="fas fa-spa"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Wellness Center</h3>
+          <p class="text-gray-600">
+            Relax and rejuvenate at our world-class spa and fitness facilities.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hotel Statistics -->
+    <div class="bg-blue-600 text-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold mb-4">Hotel Statistics</h2>
+          <div class="w-20 h-1 bg-white mx-auto mb-6"></div>
+          <p class="text-lg max-w-3xl mx-auto">
+            Discover why thousands of guests choose Luxury Haven for their perfect stay.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div class="text-center">
+            <div class="text-4xl font-bold mb-2" id="home-total-rooms">0</div>
+            <div class="text-blue-200">Total Rooms</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-bold mb-2" id="home-available-rooms">0</div>
+            <div class="text-blue-200">Available Now</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-bold mb-2" id="home-total-customers">0</div>
+            <div class="text-blue-200">Happy Guests</div>
+          </div>
+          <div class="text-center">
+            <div class="text-4xl font-bold mb-2" id="home-total-bookings">0</div>
+            <div class="text-blue-200">Successful Bookings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Booking Section -->
+    <div class="bg-gray-100 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Quick Booking</h2>
+          <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Book your perfect room in just a few clicks. Check availability and secure your stay today.
+          </p>
+        </div>
+        
+        <!-- Booking Form -->
+        <div class="bg-white rounded-lg shadow-lg p-8 max-w-4xl mx-auto">
+          <form id="quick-booking-form" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                <i class="fas fa-calendar-check mr-2 text-blue-600"></i>Check-in Date
+              </label>
+              <input type="date" id="check-in-date" name="check-in-date" required
+                     class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                     min="<?php echo date('Y-m-d'); ?>">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                <i class="fas fa-calendar-times mr-2 text-blue-600"></i>Check-out Date
+              </label>
+              <input type="date" id="check-out-date" name="check-out-date" required
+                     class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                     min="<?php echo date('Y-m-d', strtotime('+1 day')); ?>">
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">
+                <i class="fas fa-users mr-2 text-blue-600"></i>Guests
+              </label>
+              <select id="guest-count" name="guest-count" required
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <option value="">Select</option>
+                <option value="1">1 Guest</option>
+                <option value="2">2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5+ Guests</option>
+              </select>
+            </div>
+            
+            <div class="flex items-end">
+              <button type="submit" 
+                      class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg pulse">
+                <i class="fas fa-search mr-2"></i>Check Availability
+              </button>
+            </div>
+          </form>
+          
+          <!-- Booking Results -->
+          <div id="booking-results" class="mt-8 hidden">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">Available Rooms</h3>
+            <div id="available-rooms-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Available rooms will be populated here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Information Section (for logged in users) -->
+    <div id="customer-info-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 hidden">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Welcome Back!</h2>
+        <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          We're glad to see you again. Here's your information and recent bookings.
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Customer Profile -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <div class="text-center mb-6">
+            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-user text-blue-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-900" id="customer-name">Guest Name</h3>
+            <p class="text-gray-600" id="customer-email">guest@email.com</p>
+          </div>
+          
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <i class="fas fa-phone text-blue-600 mr-3"></i>
+              <span id="customer-phone">Phone number</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-map-marker-alt text-blue-600 mr-3"></i>
+              <span id="customer-address">Address</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-calendar-alt text-blue-600 mr-3"></i>
+              <span id="customer-joined">Joined date</span>
+            </div>
+          </div>
+          
+          <div class="mt-6">
+            <button onclick="window.location.href='profile-user.html'" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+              <i class="fas fa-edit mr-2"></i>Edit Profile
+            </button>
+          </div>
+        </div>
+        
+        <!-- Recent Bookings -->
+        <div class="lg:col-span-2 bg-white rounded-lg shadow-lg p-6">
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">Recent Bookings</h3>
+          <div id="recent-bookings-list" class="space-y-4">
+            <!-- Recent bookings will be populated here -->
+            <div class="text-center text-gray-500 py-8">
+              <i class="fas fa-calendar-times text-4xl mb-4"></i>
+              <p>No recent bookings found.</p>
+              <button onclick="window.location.href='room-list.html'" 
+                      class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                <i class="fas fa-bed mr-2"></i>Book a Room
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Rooms -->
+    <div class="bg-gray-100 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Our Featured Rooms
+          </h2>
+          <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Experience the perfect blend of comfort and luxury in our carefully
+            designed rooms and suites.
+          </p>
+        </div>
+        <div id="home-featured-rooms" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Room 1 -->
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md room-card transition duration-300"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1566669437685-d1c82f5d0e3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80"
+                alt="Deluxe Room"
+                class="w-full h-64 object-cover"
+              />
+              <div class="absolute top-3 right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                Available
+              </div>
+              <div class="absolute bottom-3 left-3 bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                $199/night
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold">Deluxe Room</h3>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Spacious room with city view, king-size bed, and modern
+                amenities. Perfect for business or leisure travelers.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-wifi mr-1"></i> Free WiFi</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-snowflake mr-1"></i> AC</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-tv mr-1"></i> TV</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-bath mr-1"></i> Private Bath</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-500">
+                  <i class="fas fa-users mr-1"></i> 2 Guests
+                </div>
+                <a
+                  href="room-list.html"
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium pulse"
+                  >Book Now</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Room 2 -->
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md room-card transition duration-300"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80"
+                alt="Executive Suite"
+                class="w-full h-64 object-cover"
+              />
+              <div class="absolute top-3 right-3 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                Available
+              </div>
+              <div class="absolute bottom-3 left-3 bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                $299/night
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold">Executive Suite</h3>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Luxurious suite with separate living area, panoramic city
+                views, and premium amenities for the discerning traveler.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-wifi mr-1"></i> Free WiFi</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-glass-martini mr-1"></i> Mini Bar</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-hot-tub mr-1"></i> Jacuzzi</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-concierge-bell mr-1"></i> Butler</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-500">
+                  <i class="fas fa-users mr-1"></i> 4 Guests
+                </div>
+                <a
+                  href="room-list.html"
+                  class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md font-medium pulse"
+                  >Book Now</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Room 3 -->
+          <div
+            class="bg-white rounded-lg overflow-hidden shadow-md room-card transition duration-300"
+          >
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1582719471387-6894695c6de4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80"
+                alt="Presidential Suite"
+                class="w-full h-64 object-cover"
+              />
+              <div class="absolute top-3 right-3 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                Booked
+              </div>
+              <div class="absolute bottom-3 left-3 bg-black bg-opacity-80 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                $499/night
+              </div>
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold">Presidential Suite</h3>
+              </div>
+              <p class="text-gray-600 mb-4">
+                Ultimate luxury with expansive space, butler service, and
+                premium amenities. The epitome of sophisticated living.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-wifi mr-1"></i> Free WiFi</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-umbrella-beach mr-1"></i> Private Balcony</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-concierge-bell mr-1"></i> 24/7 Butler</span
+                >
+                <span
+                  class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full flex items-center"
+                  ><i class="fas fa-car mr-1"></i> Valet</span
+                >
+              </div>
+              <div class="flex justify-between items-center">
+                <div class="text-sm text-gray-500">
+                  <i class="fas fa-users mr-1"></i> 6 Guests
+                </div>
+                <button class="bg-gray-400 text-white px-4 py-2 rounded-md font-medium cursor-not-allowed">
+                  Unavailable
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-10">
+          <a
+            href="room-list.html"
+            class="inline-block bg-white text-blue-600 font-bold py-3 px-6 rounded-full border border-blue-600 hover:bg-blue-50 pulse"
+            >View All Rooms</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <div id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">Our Services</h2>
+        <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+          We offer a wide range of services to make your stay as comfortable and
+          enjoyable as possible.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="text-blue-600 text-3xl mb-4">
+            <i class="fas fa-swimming-pool"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Infinity Pool</h3>
+          <p class="text-gray-600">
+            Relax by our stunning rooftop infinity pool with panoramic city
+            views.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="text-blue-600 text-3xl mb-4">
+            <i class="fas fa-car"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Valet Parking</h3>
+          <p class="text-gray-600">
+            Complimentary valet parking service for all our guests.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="text-blue-600 text-3xl mb-4">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">High-Speed WiFi</h3>
+          <p class="text-gray-600">
+            Free high-speed internet access throughout the hotel.
+          </p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <div class="text-blue-600 text-3xl mb-4">
+            <i class="fas fa-concierge-bell"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">24/7 Concierge</h3>
+          <p class="text-gray-600">
+            Our concierge team is always ready to assist with any request.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div id="testimonials" class="bg-gray-100 py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Guest Reviews</h2>
+          <div class="w-20 h-1 bg-blue-600 mx-auto mb-6"></div>
+          <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Hear what our guests have to say about their experiences at Luxury
+            Haven.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white p-6 rounded-lg shadow-md testimonial-card">
+            <div class="flex items-center mb-4">
+              <div class="flex-shrink-0">
+                <img
+                  class="h-10 w-10 rounded-full"
+                  src="https://randomuser.me/api/portraits/women/32.jpg"
+                  alt="Sarah Johnson"
+                />
+              </div>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">Sarah Johnson</p>
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "The service was impeccable from check-in to check-out. The room
+              was spacious and beautifully designed. Will definitely return!"
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md testimonial-card">
+            <div class="flex items-center mb-4">
+              <div class="flex-shrink-0">
+                <img
+                  class="h-10 w-10 rounded-full"
+                  src="https://randomuser.me/api/portraits/men/54.jpg"
+                  alt="Michael Chen"
+                />
+              </div>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">Michael Chen</p>
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "Best hotel in the city! The infinity pool was breathtaking and
+              the staff went above and beyond to make our anniversary special."
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-lg shadow-md testimonial-card">
+            <div class="flex items-center mb-4">
+              <div class="flex-shrink-0">
+                <img
+                  class="h-10 w-10 rounded-full"
+                  src="https://randomuser.me/api/portraits/women/68.jpg"
+                  alt="Emily Rodriguez"
+                />
+              </div>
+              <div class="ml-3">
+                <p class="text-sm font-medium text-gray-900">Emily Rodriguez</p>
+                <div class="flex text-yellow-400 text-sm">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+            </div>
+            <p class="text-gray-600 italic">
+              "The spa treatments were divine and the executive suite was
+              perfect for our family vacation. Highly recommend the breakfast
+              buffet!"
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="bg-blue-600 text-white py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+          <p class="text-lg max-w-2xl mx-auto">
+            Subscribe to our newsletter for exclusive offers, events, and travel
+            inspiration.
+          </p>
+        </div>
+        <div class="max-w-md mx-auto">
+          <form class="flex flex-col sm:flex-row gap-2">
+            <input
+              type="email"
+              placeholder="Your email address"
+              class="flex-grow p-3 rounded-md text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-300"
+            />
+            <button
+              type="submit"
+              class="bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-md pulse"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p class="text-sm text-blue-200 text-center mt-2">
+            We respect your privacy. Unsubscribe at any time.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+              <i class="fas fa-hotel text-blue-400 mr-2"></i>
+              <span>Luxury Haven</span>
+            </h3>
+            <p class="text-gray-400 mb-4">
+              Redefining luxury hospitality with exceptional service and
+              unforgettable experiences.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="text-gray-400 hover:text-white"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="index.html" class="text-gray-400 hover:text-white"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="room-list.html" class="text-gray-400 hover:text-white"
+                  >Rooms & Suites</a
+                >
+              </li>
+              <li>
+                <a href="#services" class="text-gray-400 hover:text-white"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a href="#testimonials" class="text-gray-400 hover:text-white"
+                  >Reviews</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" class="text-gray-400 hover:text-white"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt mt-1 mr-2 text-blue-400"></i>
+                <span>123 Luxury Avenue, Downtown, City</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone-alt mr-2 text-blue-400"></i>
+                <span>+1 (555) 123-4567</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope mr-2 text-blue-400"></i>
+                <span>info@luxuryhaven.com</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+            <p class="text-gray-400 mb-4">
+              Subscribe to our newsletter for the latest offers and news.
+            </p>
+            <form class="flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="p-2 rounded-l text-gray-900 w-full"
+              />
+              <button
+                type="submit"
+                class="bg-blue-600 hover:bg-blue-700 px-4 rounded-r"
+              >
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-800 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center"
+        >
+          <p class="text-gray-400 text-sm">
+            &copy; 2023 Luxury Haven Hotel. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" class="text-gray-400 hover:text-white text-sm"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white text-sm"
+              >Terms of Service</a
+            >
+            <a href="#" class="text-gray-400 hover:text-white text-sm"
+              >Cookie Policy</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.querySelector(".mobile-menu-button");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Smooth scrolling for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            targetElement.scrollIntoView({
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+
+      // Booking form handling
+      const bookingForm = document.getElementById('quick-booking-form');
+      const bookingResults = document.getElementById('booking-results');
+      const availableRoomsList = document.getElementById('available-rooms-list');
+
+      if (bookingForm) {
+        bookingForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          
+          const formData = new FormData(bookingForm);
+          const checkInDate = formData.get('check-in-date');
+          const checkOutDate = formData.get('check-out-date');
+          const guestCount = formData.get('guest-count');
+          
+          if (!checkInDate || !checkOutDate || !guestCount) {
+            alert('Please fill in all fields');
+            return;
+          }
+          
+          // Check if user is logged in
+          const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+          if (!currentUser) {
+            alert('Please login to book a room');
+            window.location.href = 'login.html';
+            return;
+          }
+          
+          // Redirect to room list with booking parameters
+          const params = new URLSearchParams({
+            check_in: checkInDate,
+            check_out: checkOutDate,
+            guests: guestCount
+          });
+          
+          window.location.href = `room-list.html?${params.toString()}`;
+        });
+      }
+
+      // Customer information display
+      function displayCustomerInfo() {
+        const currentUser = JSON.parse(localStorage.getItem('user') || 'null');
+        const customerSection = document.getElementById('customer-info-section');
+        
+        if (currentUser && customerSection) {
+          // Show customer section
+          customerSection.classList.remove('hidden');
+          
+          // Populate customer information
+          document.getElementById('customer-name').textContent = currentUser.full_name || 'Guest';
+          document.getElementById('customer-email').textContent = currentUser.email || 'guest@email.com';
+          document.getElementById('customer-phone').textContent = currentUser.phone || 'Phone number';
+          document.getElementById('customer-address').textContent = currentUser.address || 'Address';
+          document.getElementById('customer-joined').textContent = currentUser.created_at ? 
+            new Date(currentUser.created_at).toLocaleDateString('vi-VN') : 'Joined date';
+          
+          // Load recent bookings
+          loadRecentBookings(currentUser.id);
+        }
+      }
+
+      // Load recent bookings for customer
+      async function loadRecentBookings(userId) {
+        try {
+          // Try simple API first, then fallback to complex API
+          let response = await fetch(`../backend/api/bookings/get-bookings-simple.php`);
+          if (!response.ok) {
+            response = await fetch(`../backend/api/bookings/get-bookings.php`);
+          }
+          
+          if (response.ok) {
+            const data = await response.json();
+            const userBookings = data.bookings.filter(booking => booking.user_id == userId);
+            
+            const recentBookingsList = document.getElementById('recent-bookings-list');
+            if (recentBookingsList) {
+              if (userBookings.length > 0) {
+                recentBookingsList.innerHTML = userBookings.slice(0, 3).map(booking => {
+                  // Handle both simple and complex API responses
+                  const roomName = booking.room_name || `Room ${booking.room_id}`;
+                  const roomId = booking.room_id;
+                  
+                  return `
+                    <div class="border border-gray-200 rounded-lg p-4">
+                      <div class="flex justify-between items-start">
+                        <div>
+                          <h4 class="font-semibold text-gray-900">${roomName}</h4>
+                          <p class="text-sm text-gray-600">${new Date(booking.check_in_date).toLocaleDateString('vi-VN')} - ${new Date(booking.check_out_date).toLocaleDateString('vi-VN')}</p>
+                          <p class="text-sm text-gray-600">${booking.guest_count} guests</p>
+                        </div>
+                        <div class="text-right">
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${getStatusClass(booking.status)}">
+                            ${booking.status.charAt(0).toUpperCase() + booking.status.slice(1)}
+                          </span>
+                          <p class="text-sm font-semibold text-gray-900 mt-1">${new Intl.NumberFormat('vi-VN', {style: 'currency', currency: 'VND'}).format(booking.total_amount)}</p>
+                        </div>
+                      </div>
+                      <div class="mt-3 flex justify-end space-x-2">
+                        <button onclick="window.location.href='chitietphong.html?id=${roomId}'" 
+                                class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                          <i class="fas fa-eye mr-1"></i>View Room
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('');
+              } else {
+                recentBookingsList.innerHTML = `
+                  <div class="text-center text-gray-500 py-8">
+                    <i class="fas fa-calendar-times text-4xl mb-4"></i>
+                    <p>No recent bookings found.</p>
+                    <button onclick="window.location.href='room-list.html'" 
+                            class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                      <i class="fas fa-bed mr-2"></i>Book a Room
+                    </button>
+                  </div>
+                `;
+              }
+            }
+          }
+        } catch (error) {
+          console.error('Error loading recent bookings:', error);
+          // Show fallback message if API fails
+          const recentBookingsList = document.getElementById('recent-bookings-list');
+          if (recentBookingsList) {
+            recentBookingsList.innerHTML = `
+              <div class="text-center text-gray-500 py-8">
+                <i class="fas fa-exclamation-triangle text-4xl mb-4"></i>
+                <p>Unable to load recent bookings.</p>
+                <button onclick="window.location.href='room-list.html'" 
+                        class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                  <i class="fas fa-bed mr-2"></i>Book a Room
+                </button>
+              </div>
+            `;
+          }
+        }
+      }
+
+      function getStatusClass(status) {
+        switch (status) {
+          case 'confirmed': return 'bg-green-100 text-green-800';
+          case 'pending': return 'bg-yellow-100 text-yellow-800';
+          case 'cancelled': return 'bg-red-100 text-red-800';
+          case 'completed': return 'bg-gray-100 text-gray-800';
+          default: return 'bg-gray-100 text-gray-800';
+        }
+      }
+
+      // Initialize customer info display
+      document.addEventListener('DOMContentLoaded', function() {
+        displayCustomerInfo();
+      });
+    </script>
+    <script>
+      // Navigate to details when clicking featured room cards
+      document.addEventListener('click', function(e) {
+        const card = e.target.closest('[data-room-id]');
+        if (card) {
+          const id = card.getAttribute('data-room-id');
+          window.location.href = `chitietphong.html?id=${encodeURIComponent(id)}`;
+        }
+      });
+    </script>
+  </body>
+  <script src="../assets/js/nav.js"></script>
+  <script src="../assets/js/rooms.js"></script>
+  <script src="../assets/js/dashboard-stats.js"></script>
+  <script src="../assets/js/booking-manager.js"></script>
+</html>

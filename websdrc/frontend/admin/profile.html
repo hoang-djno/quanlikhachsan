@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile - Luxury Haven Hotel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body class="bg-gray-50">
+  <div class="min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-6">
+          <div class="flex items-center">
+            <div class="flex-shrink-0">
+              <i class="fas fa-hotel text-2xl text-blue-600"></i>
+            </div>
+            <div class="ml-3">
+              <h1 class="text-xl font-bold text-gray-900">Luxury Haven Hotel</h1>
+              <p class="text-sm text-gray-500">User Profile</p>
+            </div>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+              <i class="fas fa-save mr-2"></i>Save Changes
+            </button>
+            <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium">
+              <i class="fas fa-arrow-left mr-2"></i>Back
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Profile Card -->
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-lg shadow-sm border p-6">
+            <div class="text-center">
+              <div class="relative inline-block">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                     alt="Profile Avatar" 
+                     class="w-32 h-32 rounded-full object-cover border-4 border-blue-100">
+                <button class="absolute bottom-0 right-0 bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-full shadow-lg">
+                  <i class="fas fa-camera text-sm"></i>
+                </button>
+              </div>
+              <h2 class="text-2xl font-bold text-gray-900 mt-4">John Doe</h2>
+              <p class="text-blue-600 font-medium">VIP Customer</p>
+              <div class="flex items-center justify-center mt-2">
+                <div class="flex text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+                <span class="text-sm text-gray-600 ml-2">5.0</span>
+              </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-6 space-y-4">
+              <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-calendar-check text-blue-600 mr-3"></i>
+                  <span class="text-sm font-medium text-gray-700">Total Bookings</span>
+                </div>
+                <span class="text-lg font-bold text-blue-600">24</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-clock text-green-600 mr-3"></i>
+                  <span class="text-sm font-medium text-gray-700">Days Stayed</span>
+                </div>
+                <span class="text-lg font-bold text-green-600">156</span>
+              </div>
+              
+              <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg">
+                <div class="flex items-center">
+                  <i class="fas fa-gift text-purple-600 mr-3"></i>
+                  <span class="text-sm font-medium text-gray-700">Reward Points</span>
+                </div>
+                <span class="text-lg font-bold text-purple-600">2,450</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-6 space-y-3">
+              <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-medium transition duration-300">
+                <i class="fas fa-edit mr-2"></i>Edit Profile
+              </button>
+              <button class="w-full bg-gray-100 hover:bg-gray-200 text-gray-700 py-2 px-4 rounded-lg font-medium transition duration-300">
+                <i class="fas fa-cog mr-2"></i>Settings
+              </button>
+              <button class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded-lg font-medium transition duration-300">
+                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Details -->
+        <div class="lg:col-span-2">
+          <div class="bg-white rounded-lg shadow-sm border">
+            <!-- Profile Navigation -->
+            <div class="border-b border-gray-200">
+              <nav class="flex space-x-8 px-6" aria-label="Profile tabs">
+                <button class="profile-tab active py-4 px-1 border-b-2 border-blue-500 text-blue-600 font-medium text-sm">
+                  <i class="fas fa-user mr-2"></i>Personal Info
+                </button>
+                <button class="profile-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                  <i class="fas fa-calendar mr-2"></i>Booking History
+                </button>
+                <button class="profile-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                  <i class="fas fa-credit-card mr-2"></i>Payment Methods
+                </button>
+                <button class="profile-tab py-4 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 font-medium text-sm">
+                  <i class="fas fa-bell mr-2"></i>Preferences
+                </button>
+              </nav>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="p-6">
+              <!-- Personal Information Section -->
+              <div class="profile-section active">
+                <div class="mb-6">
+                  <h2 class="text-lg font-bold text-gray-900 mb-2">Personal Information</h2>
+                  <p class="text-gray-600">Update your personal details and contact information</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-user mr-2 text-blue-600"></i>Full Name
+                    </label>
+                    <input type="text" value="John Doe" class="form-input">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-envelope mr-2 text-blue-600"></i>Email Address
+                    </label>
+                    <input type="email" value="john.doe@example.com" class="form-input">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-phone mr-2 text-blue-600"></i>Phone Number
+                    </label>
+                    <input type="tel" value="+1 (555) 123-4567" class="form-input">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-birthday-cake mr-2 text-blue-600"></i>Date of Birth
+                    </label>
+                    <input type="date" value="1990-05-15" class="form-input">
+                  </div>
+
+                  <div class="form-group md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-map-marker-alt mr-2 text-blue-600"></i>Address
+                    </label>
+                    <input type="text" value="123 Luxury Street, New York, NY 10001" class="form-input">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-globe mr-2 text-blue-600"></i>Nationality
+                    </label>
+                    <select class="form-input">
+                      <option>United States</option>
+                      <option>Canada</option>
+                      <option>United Kingdom</option>
+                      <option>Germany</option>
+                      <option>France</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">
+                      <i class="fas fa-language mr-2 text-blue-600"></i>Preferred Language
+                    </label>
+                    <select class="form-input">
+                      <option>English</option>
+                      <option>Spanish</option>
+                      <option>French</option>
+                      <option>German</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Booking History Section -->
+              <div class="profile-section hidden">
+                <div class="mb-6">
+                  <h2 class="text-lg font-bold text-gray-900 mb-2">Booking History</h2>
+                  <p class="text-gray-600">View your past and upcoming reservations</p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="booking-item">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-full mr-4">
+                          <i class="fas fa-check text-green-600"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Deluxe Sea View Room</h3>
+                          <p class="text-sm text-gray-600">March 15-18, 2024 • 3 nights</p>
+                        </div>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-bold text-gray-900">$597</p>
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Completed</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="booking-item">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div class="flex items-center">
+                        <div class="p-3 bg-blue-100 rounded-full mr-4">
+                          <i class="fas fa-calendar text-blue-600"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Executive Suite</h3>
+                          <p class="text-sm text-gray-600">April 10-12, 2024 • 2 nights</p>
+                        </div>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-bold text-gray-900">$598</p>
+                        <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Confirmed</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="booking-item">
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                      <div class="flex items-center">
+                        <div class="p-3 bg-yellow-100 rounded-full mr-4">
+                          <i class="fas fa-clock text-yellow-600"></i>
+                        </div>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Presidential Suite</h3>
+                          <p class="text-sm text-gray-600">May 20-25, 2024 • 5 nights</p>
+                        </div>
+                      </div>
+                      <div class="text-right">
+                        <p class="font-bold text-gray-900">$2,495</p>
+                        <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">Pending</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payment Methods Section -->
+              <div class="profile-section hidden">
+                <div class="mb-6">
+                  <h2 class="text-lg font-bold text-gray-900 mb-2">Payment Methods</h2>
+                  <p class="text-gray-600">Manage your saved payment methods</p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="payment-item">
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                      <div class="flex items-center">
+                        <i class="fab fa-cc-visa text-2xl text-blue-600 mr-4"></i>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Visa ending in 4242</h3>
+                          <p class="text-sm text-gray-600">Expires 12/25</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center space-x-2">
+                        <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Default</span>
+                        <button class="text-red-600 hover:text-red-700">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="payment-item">
+                    <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                      <div class="flex items-center">
+                        <i class="fab fa-cc-mastercard text-2xl text-red-600 mr-4"></i>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Mastercard ending in 8888</h3>
+                          <p class="text-sm text-gray-600">Expires 08/26</p>
+                        </div>
+                      </div>
+                      <div class="flex items-center space-x-2">
+                        <button class="text-red-600 hover:text-red-700">
+                          <i class="fas fa-trash"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button class="w-full border-2 border-dashed border-gray-300 rounded-lg p-4 text-gray-600 hover:border-blue-500 hover:text-blue-600 transition duration-300">
+                    <i class="fas fa-plus mr-2"></i>Add New Payment Method
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preferences Section -->
+              <div class="profile-section hidden">
+                <div class="mb-6">
+                  <h2 class="text-lg font-bold text-gray-900 mb-2">Preferences</h2>
+                  <p class="text-gray-600">Customize your experience and notifications</p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <i class="fas fa-bell text-blue-600 mr-3"></i>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Email Notifications</h3>
+                          <p class="text-sm text-gray-600">Receive booking confirmations and updates</p>
+                        </div>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <i class="fas fa-sms text-green-600 mr-3"></i>
+                        <div>
+                          <h3 class="font-medium text-gray-900">SMS Notifications</h3>
+                          <p class="text-sm text-gray-600">Get text messages for important updates</p>
+                        </div>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <i class="fas fa-gift text-purple-600 mr-3"></i>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Special Offers</h3>
+                          <p class="text-sm text-gray-600">Receive exclusive deals and promotions</p>
+                        </div>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox" checked>
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="preference-item">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center">
+                        <i class="fas fa-newspaper text-orange-600 mr-3"></i>
+                        <div>
+                          <h3 class="font-medium text-gray-900">Newsletter</h3>
+                          <p class="text-sm text-gray-600">Stay updated with hotel news and events</p>
+                        </div>
+                      </div>
+                      <label class="toggle-switch">
+                        <input type="checkbox">
+                        <span class="toggle-slider"></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Profile tab functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabs = document.querySelectorAll('.profile-tab');
+      const sections = document.querySelectorAll('.profile-section');
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          // Remove active class from all tabs and sections
+          tabs.forEach(t => {
+            t.classList.remove('active');
+            t.classList.remove('border-blue-500', 'text-blue-600');
+            t.classList.add('border-transparent', 'text-gray-500');
+          });
+          sections.forEach(s => s.classList.add('hidden'));
+
+          // Add active class to clicked tab and corresponding section
+          tab.classList.add('active', 'border-blue-500', 'text-blue-600');
+          tab.classList.remove('border-transparent', 'text-gray-500');
+          sections[index].classList.remove('hidden');
+        });
+      });
+
+      // Form input focus effects
+      const inputs = document.querySelectorAll('.form-input');
+      inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+          input.parentElement.classList.add('focused');
+        });
+        input.addEventListener('blur', () => {
+          input.parentElement.classList.remove('focused');
+        });
+      });
+
+      // Toggle switch functionality
+      const toggleSwitches = document.querySelectorAll('.toggle-switch input');
+      toggleSwitches.forEach(toggle => {
+        toggle.addEventListener('change', function() {
+          const preferenceName = this.closest('.preference-item').querySelector('h3').textContent;
+          const isEnabled = this.checked;
+          console.log(`${preferenceName} ${isEnabled ? 'enabled' : 'disabled'}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

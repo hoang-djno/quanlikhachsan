@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxury Haven Hotel - Room Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .hero-image {
+        background-image: linear-gradient(
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.4)
+          ),
+          url("https://images.unsplash.com/photo-1566669437685-d1c82f5d0e3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80");
+        height: 50vh;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        position: relative;
+      }
+
+      .amenity-icon {
+        width: 24px;
+        height: 24px;
+        color: #3b82f6;
+      }
+
+      .gallery-image {
+        transition: all 0.3s ease;
+      }
+
+      .gallery-image:hover {
+        transform: scale(1.05);
+      }
+
+      /* Animation for buttons */
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .pulse:hover {
+        animation: pulse 1s infinite;
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <a href="index.html" class="flex items-center">
+              <i class="fas fa-hotel text-blue-600 text-2xl mr-2"></i>
+              <span class="text-xl font-bold text-blue-600">Luxury Haven</span>
+            </a>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-center space-x-4">
+              <a
+                href="index.html"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Home</a
+              >
+              <a
+                href="room-list.html"
+                class="text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Rooms</a
+              >
+              <a
+                href="#services"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Services</a
+              >
+              <a
+                href="#testimonials"
+                class="text-gray-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium"
+                >Reviews</a
+              >
+              <a
+                href="login.html"
+                class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 pulse"
+                >Login</a
+              >
+            </div>
+          </div>
+          <div class="md:hidden">
+            <button
+              class="mobile-menu-button p-2 rounded-md text-gray-700 hover:text-blue-600 focus:outline-none"
+            >
+              <i class="fas fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile menu -->
+      <div class="mobile-menu hidden md:hidden bg-white shadow-lg">
+        <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+          <a
+            href="index.html"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Home</a
+          >
+          <a
+            href="room-list.html"
+            class="text-blue-600 block px-3 py-2 rounded-md text-base font-medium"
+            >Rooms</a
+          >
+          <a
+            href="#services"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Services</a
+          >
+          <a
+            href="#testimonials"
+            class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium"
+            >Reviews</a
+          >
+          <a
+            href="login.html"
+            class="bg-blue-600 text-white block px-3 py-2 rounded-md text-base font-medium"
+            >Login</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-image">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="text-center px-4">
+          <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">
+            Deluxe Sea View Room
+          </h1>
+          <p class="text-xl text-white mb-8 max-w-2xl mx-auto">
+            Experience luxury with breathtaking ocean views and world-class amenities
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Room Details Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        
+        <!-- Room Images Gallery -->
+        <div class="space-y-4">
+          <div class="relative">
+            <img class="room-main-img w-full h-96 object-cover rounded-lg shadow-lg" alt="Room" />
+            <div id="status-badge" class="absolute top-4 right-4 px-3 py-1 rounded-full text-sm font-semibold"></div>
+            <div id="price-tag" class="absolute bottom-4 left-4 bg-black bg-opacity-80 text-white px-4 py-2 rounded-full text-lg font-bold"></div>
+          </div>
+          
+          <!-- Additional Images -->
+          <div class="grid grid-cols-3 gap-4">
+            <img
+              src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80"
+              alt="Room Interior"
+              class="w-full h-24 object-cover rounded-lg shadow-md gallery-image cursor-pointer"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+              alt="Bathroom"
+              class="w-full h-24 object-cover rounded-lg shadow-md gallery-image cursor-pointer"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+              alt="Balcony View"
+              class="w-full h-24 object-cover rounded-lg shadow-md gallery-image cursor-pointer"
+            />
+          </div>
+      </div>
+
+        <!-- Room Information -->
+        <div class="space-y-8">
+          <!-- Room Header -->
+          <div>
+            <h2 id="info-title" class="room-title text-3xl font-bold text-gray-900 mb-2"></h2>
+            <p id="info-sub" class="text-lg text-gray-600 mb-4"></p>
+            <div class="flex items-center space-x-4 text-sm text-gray-500">
+              <span><i class="fas fa-users mr-1"></i> 2 Guests</span>
+              <span><i class="fas fa-bed mr-1"></i> 1 King Bed</span>
+              <span><i class="fas fa-ruler-combined mr-1"></i> 45m²</span>
+            </div>
+          </div>
+
+          <!-- Room Description -->
+          <div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Description</h3>
+            <p class="text-gray-600 leading-relaxed">
+              Our Deluxe Sea View Room offers the perfect blend of comfort and luxury. 
+              Wake up to stunning ocean views from your private balcony, enjoy the 
+              spacious king-size bed, and relax in the modern bathroom with premium amenities. 
+              Perfect for both business and leisure travelers seeking an unforgettable stay.
+            </p>
+          </div>
+
+          <!-- Amenities -->
+          <div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-4">Amenities</h3>
+            <div id="amenities" class="grid grid-cols-2 gap-4">
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-wifi text-blue-600"></i>
+                <span class="text-gray-700">Free WiFi</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-snowflake text-blue-600"></i>
+                <span class="text-gray-700">Air Conditioning</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-tv text-blue-600"></i>
+                <span class="text-gray-700">Smart TV</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-bath text-blue-600"></i>
+                <span class="text-gray-700">Private Bathroom</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-umbrella-beach text-blue-600"></i>
+                <span class="text-gray-700">Private Balcony</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-coffee text-blue-600"></i>
+                <span class="text-gray-700">Coffee Maker</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-safe text-blue-600"></i>
+                <span class="text-gray-700">In-room Safe</span>
+              </div>
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-glass-martini text-blue-600"></i>
+                <span class="text-gray-700">Mini Bar</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking Section -->
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h3 class="text-xl font-semibold text-gray-900 mb-4">Book This Room</h3>
+            <form id="booking-form" class="space-y-4">
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Check-in</label>
+                  <input
+                    type="date"
+                    id="check-in-date"
+                    name="check_in_date"
+                    class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-1">Check-out</label>
+                  <input
+                    type="date"
+                    id="check-out-date"
+                    name="check_out_date"
+                    class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                    required
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Guests</label>
+                <select id="guests" name="guests" class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Special Requests (Optional)</label>
+                <textarea
+                  id="special-requests"
+                  name="special_requests"
+                  class="w-full p-3 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500"
+                  rows="3"
+                  placeholder="Any special requests or requirements..."
+                ></textarea>
+              </div>
+              <div class="border-t pt-4">
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-sm text-gray-600">Price per night:</span>
+                  <span id="price-per-night" class="font-semibold text-gray-900">$0</span>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                  <span class="text-sm text-gray-600">Number of nights:</span>
+                  <span id="number-of-nights" class="font-semibold text-gray-900">0</span>
+                </div>
+                <div class="flex justify-between items-center mb-4 border-t pt-2">
+                  <span class="text-lg font-semibold text-gray-900">Total Amount:</span>
+                  <span id="total-amount" class="text-xl font-bold text-blue-600">$0</span>
+                </div>
+              </div>
+              <button type="submit" id="book-now-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-md pulse">
+                Book Now - $0
+              </button>
+            </form>
+          </div>
+
+          <!-- Additional Info -->
+          <div class="border-t pt-6">
+            <h3 class="text-xl font-semibold text-gray-900 mb-4">Additional Information</h3>
+            <div class="space-y-3 text-sm text-gray-600">
+              <div class="flex justify-between">
+                <span>Check-in time:</span>
+                <span class="font-medium">3:00 PM</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Check-out time:</span>
+                <span class="font-medium">11:00 AM</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Cancellation policy:</span>
+                <span class="font-medium">Free cancellation up to 24h before</span>
+              </div>
+              <div class="flex justify-between">
+                <span>Breakfast:</span>
+                <span class="font-medium">Included</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+              <i class="fas fa-hotel text-blue-400 mr-2"></i>
+              <span>Luxury Haven</span>
+            </h3>
+            <p class="text-gray-400 mb-4">
+              Redefining luxury hospitality with exceptional service and unforgettable experiences.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-gray-400 hover:text-white">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#" class="text-gray-400 hover:text-white">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2">
+              <li>
+                <a href="index.html" class="text-gray-400 hover:text-white">Home</a>
+              </li>
+              <li>
+                <a href="room-list.html" class="text-gray-400 hover:text-white">Rooms & Suites</a>
+              </li>
+              <li>
+                <a href="#services" class="text-gray-400 hover:text-white">Services</a>
+              </li>
+              <li>
+                <a href="#testimonials" class="text-gray-400 hover:text-white">Reviews</a>
+              </li>
+              <li>
+                <a href="contact.html" class="text-gray-400 hover:text-white">Contact Us</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+            <ul class="space-y-2 text-gray-400">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt mt-1 mr-2 text-blue-400"></i>
+                <span>123 Luxury Avenue, Downtown, City</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone-alt mr-2 text-blue-400"></i>
+                <span>+1 (555) 123-4567</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope mr-2 text-blue-400"></i>
+                <span>info@luxuryhaven.com</span>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+            <p class="text-gray-400 mb-4">
+              Subscribe to our newsletter for the latest offers and news.
+            </p>
+            <form class="flex">
+              <input
+                type="email"
+                placeholder="Your email"
+                class="p-2 rounded-l text-gray-900 w-full"
+              />
+              <button
+                type="submit"
+                class="bg-blue-600 hover:bg-blue-700 px-4 rounded-r"
+              >
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+        <div class="border-t border-gray-800 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm">
+            &copy; 2023 Luxury Haven Hotel. All rights reserved.
+          </p>
+          <div class="flex space-x-6 mt-4 md:mt-0">
+            <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm">Cookie Policy</a>
+          </div>
+      </div>
+    </div>
+    </footer>
+
+    <script>
+      // Mobile menu toggle
+      const mobileMenuButton = document.querySelector(".mobile-menu-button");
+      const mobileMenu = document.querySelector(".mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Set minimum date for check-in (today)
+      const today = new Date().toISOString().split("T")[0];
+      const checkInInput = document.querySelector('input[type="date"]');
+      if (checkInInput) {
+        checkInInput.min = today;
+      }
+
+      // Load room by id and populate UI
+      async function loadRoomDetails() {
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        if (!id) return;
+
+        try {
+          const resp = await fetch(`../backend/api/room/get-room.php?id=${encodeURIComponent(id)}`);
+          const json = await resp.json();
+          if (!resp.ok || !json.rooms || !json.rooms[0]) return;
+          const room = json.rooms[0];
+
+          // Hero
+          const hero = document.querySelector('.hero-image');
+          if (room.image) {
+            hero.style.backgroundImage = `linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('${room.image}')`;
+          }
+          document.querySelectorAll('h1, .room-title').forEach(el => { if (el) el.textContent = room.room_type || room.room_number; });
+
+          // Main image and status/price
+          const mainImg = document.querySelector('.room-main-img');
+          if (mainImg && room.image) mainImg.src = room.image;
+          const statusBadge = document.querySelector('#status-badge');
+          if (statusBadge) {
+            statusBadge.textContent = room.status;
+            statusBadge.className = `absolute top-4 right-4 px-3 py-1 rounded-full text-sm font-semibold ${room.status==='available'?'bg-green-500 text-white':room.status==='booked'?'bg-red-500 text-white':'bg-yellow-500 text-white'}`;
+          }
+          const priceTag = document.querySelector('#price-tag');
+          if (priceTag) priceTag.textContent = `$${room.price}/night`;
+
+          // Info section
+          const title = document.querySelector('#info-title');
+          const subtitle = document.querySelector('#info-sub');
+          if (title) title.textContent = room.room_type || room.room_number;
+          if (subtitle) subtitle.textContent = room.description || '';
+
+          // Amenities
+          const amenWrap = document.querySelector('#amenities');
+          if (amenWrap && Array.isArray(room.amenities)) {
+            amenWrap.innerHTML = room.amenities.map(a => `<div class=\"flex items-center space-x-3\"><i class=\"fas fa-check text-blue-600\"></i><span class=\"text-gray-700\">${a}</span></div>`).join('');
+          }
+
+          // CTA price
+          const cta = document.querySelector('#cta-price');
+          if (cta) cta.textContent = `Book Now - $${room.price}/night`;
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      loadRoomDetails();
+    </script>
+  </body>
+</html>
